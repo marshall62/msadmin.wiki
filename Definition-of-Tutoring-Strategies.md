@@ -1,4 +1,7 @@
-The tables are showing in the ER diagram below.   There is some documentation in the diagram itself that describes the purpose of some of the tables.   
+The tables are showing in the ER diagram below.   
+
+[[https://github.com/marshall62/msadmin/blob/master/docs/strat2.png]]
+
 
 Here is the conceptual definition of the a Tutoring Strategy:
 
