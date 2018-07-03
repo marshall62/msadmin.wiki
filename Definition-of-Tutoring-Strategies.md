@@ -52,9 +52,21 @@ Currently, there's nothing in the interface to indicate which type of event thes
 We'll set up a common behavior which is to have the system flash the hint button when the user incorrectly attempts twice on a given problem and it will ask about their emotions confidence and excitement.
 Activate HighlightHintButton and set the two parameters to on.  weight of 1 is fine since its the only intervention that runs when the user makes an attempt.  The threshold parameter says how many incorrect attempts must be made before the hint button is flashed.  Set it to 2.  AskEmotionIS is more complicated to set up.  Activate it and look at its parameters.  
 
-BUG: It's not showing anything in the config box...
+Here's how generic intervention selectors need to be defined:   
 
-BUG: I want the IS parameters turned on by default so user won't have to activate those that are usually on.
+1. Create the generic intervention selector object.  
+2. The config for this IS must go on its SCIS map (connection to its SC)
+3. IS parameters should be created as base-is-params.  Give each a value.  When an actual IS is cloned from this generic IS, these params will be copied in as isActive=false
+4. To have IS parameters that come in by default as isActive=true, connect an active sc-is-param to the SCISmap that connects the IS to its SC.
+
+Here's the behavior when MSAdmin is used to copy a generic strategy's IS into an actual strategy:
+1. The config for the actual IS copied from the generic SCISmap onto the actual SCISMap.   This is necessary in case someone wants to customize this actual strategy and then create a new generic from it.
+
+2. IS Parameters are copied from the generic to the actual this way:   First any generic sc_is_params are copied in as actual sc-is-params and the isActive status is taken from the generic sc_is_param.   Then any remaining base-is-params which weren't among the generic sc-is-params are copied to actual sc_is_params and are made inactive.  This allows us to define generic intervention selector and to set up some default parameters that are active while leaving others inactive.   By getting remaining params from base-is-params it allows the definition of the generic IS to evolve over time (perhaps adding new params) and when we edit an older actual IS, the new params will be shown as inactive because they are obtained from the base-params of the generic.   
+
+This also allows defining a minimal generic IS where only the desired active parameters need be added as sc-is-params and all the rest will be presented in the editor as inactive with default values where, even if left inactive, will have some safe default value that allows the intervention selector to correctly run even when a necessary param isn't activated (e.g. if weight isn't activated, it is still necessary for figuring out the priority of the IS,  if inputType isn't activated some default value will be used - similarly for other params that might get accidentally unchecked as active)  
+
+TODO:  Need to verify that all params that are required for the IS to operate do have a default value (it should be gotten from the base_is_param and not just set to some initial value within the Java implementation of the intervention selector)
 
 FIX: Descriptions on IS parameters are missing in many.
 
@@ -63,6 +75,19 @@ FIX: Interventions in tutoring don't say what type they are (attempt or nextProb
 FIX:  Sc-params should be typed (tutor,lesson,login) so that I can figure out which ones go with an SC by default.   
 
 FIX Want SC params added and activated into a actual SC when it gets built
+
+TODO:  Verify that having no learning companion in a strategy results in a runtime with no LC
+
+TODO:  Build the following generic strategies with these properties:
+
+* External Activities strategy:  Tutoring should include external activities (mini-games).
+* Pre/Post strategy:   Login should include pre and post test, Tutoring has AskEmotion
+* Meta-cognitive strategy:  Login has pre/post tests, tutoring asks emotions.  LC is a rule-based meta-cognitive
+* Collaboration Strategy: Login asks about neighbors.  Tutoring has the Collaboration IS
+
+All of the above will have highlightHintButton, topic Intro, Demo problem, TopicSwitchAsk, StudentName
+
+
 
 
 
