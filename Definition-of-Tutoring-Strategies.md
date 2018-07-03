@@ -52,6 +52,11 @@ Currently, there's nothing in the interface to indicate which type of event thes
 We'll set up a common behavior which is to have the system flash the hint button when the user incorrectly attempts twice on a given problem and it will ask about their emotions confidence and excitement.
 Activate HighlightHintButton and set the two parameters to on.  weight of 1 is fine since its the only intervention that runs when the user makes an attempt.  The threshold parameter says how many incorrect attempts must be made before the hint button is flashed.  Set it to 2.  AskEmotionIS is more complicated to set up.  Activate it and look at its parameters.  
 
+The strategy now has all its intervention selectors activated and set up.   The only thing left to do is to set the parameters of the strategy components themselves.   The login strategy component doesn't have any parameters at this time so we only need to worry about the lesson and the tutoring.   
+
+TODO:  Make sure that SC params are given a type (lesson, tutoring) so that we can automatically copy them into the each actual SC as inactive even if it isn't connected to the generic strategy via an sc-param-map.   If the SC-param is actually part of the generic strategy (connected via sc-param-map) and active, make sure it gets 
+copied to the actual strategy as active.
+
 Here's how generic intervention selectors need to be defined:   
 
 1. Create the generic intervention selector object.  
@@ -70,11 +75,11 @@ TODO:  Need to verify that all params that are required for the IS to operate do
 
 FIX: Descriptions on IS parameters are missing in many.
 
-FIX: Interventions in tutoring don't say what type they are (attempt or nextProblem).   
+FIX: Interventions in tutoring don't say what type they are (attempt or nextProblem).  This would be nice to see in the MSAdmin so that people know when an intervention selector actually runs. 
 
-FIX:  Sc-params should be typed (tutor,lesson,login) so that I can figure out which ones go with an SC by default.   
+FIX:  Sc-params should be typed (tutor,lesson,login) so that I can figure out which ones go with an SC by default.  See TODO above.   
 
-FIX Want SC params added and activated into a actual SC when it gets built
+FIX: Want SC params added and activated into a actual SC when it gets built. See TODO above.
 
 TODO:  Verify that having no learning companion in a strategy results in a runtime with no LC
 
