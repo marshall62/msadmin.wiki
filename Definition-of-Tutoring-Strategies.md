@@ -6,6 +6,12 @@ Tables in the database also have different names than the Django/Python objects 
 
 Here are the objects and abbreviations:
 
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
 No abbrev. Strategy.  Python: Strategy; Database: strategy
 SC. Strategy Component. Python: StrategyComponent; Database: strategy_component 
 IS: Intervention Selector.  Python:  InterventionSelector;  Database: intervention_selector
