@@ -54,8 +54,8 @@ Activate HighlightHintButton and set the two parameters to on.  weight of 1 is f
 
 The strategy now has all its intervention selectors activated and set up.   The only thing left to do is to set the parameters of the strategy components themselves.   The login strategy component doesn't have any parameters at this time so we only need to worry about the lesson and the tutoring.   
 
-TODO:  Make sure that SC params are given a type (lesson, tutoring) so that we can automatically copy them into the each actual SC as inactive even if it isn't connected to the generic strategy via an sc-param-map.   If the SC-param is actually part of the generic strategy (connected via sc-param-map) and active, make sure it gets 
-copied to the actual strategy as active.
+**TODO:  Make sure that SC params are given a type (lesson, tutoring) so that we can automatically copy them into the each actual SC as inactive even if it isn't connected to the generic strategy via an sc-param-map.   If the SC-param is actually part of the generic strategy (connected via sc-param-map) and active, make sure it gets **
+**copied to the actual strategy as active.**
 
 Here's how generic intervention selectors need to be defined:   
 
@@ -71,26 +71,22 @@ Here's the behavior when MSAdmin is used to copy a generic strategy's IS into an
 
 This also allows defining a minimal generic IS where only the desired active parameters need be added as sc-is-params and all the rest will be presented in the editor as inactive with default values where, even if left inactive, will have some safe default value that allows the intervention selector to correctly run even when a necessary param isn't activated (e.g. if weight isn't activated, it is still necessary for figuring out the priority of the IS,  if inputType isn't activated some default value will be used - similarly for other params that might get accidentally unchecked as active)  
 
-TODO:  Need to verify that all params that are required for the IS to operate do have a default value (it should be gotten from the base_is_param and not just set to some initial value within the Java implementation of the intervention selector)
+**TODO:  Need to verify that all params that are required for the IS to operate do have a default value (it should be gotten from the base_is_param and not just set to some initial value within the Java implementation of the intervention selector)**
 
-FIX: Descriptions on IS parameters are missing in many.
+**TODO: Descriptions on IS parameters are missing in many.**
 
-FIX: Interventions in tutoring don't say what type they are (attempt or nextProblem).  This would be nice to see in the MSAdmin so that people know when an intervention selector actually runs. 
+**TODO: Interventions in tutoring don't say what type they are (attempt or nextProblem).  This would be nice to see in the MSAdmin so that people know when an intervention selector actually runs. **
 
-FIX:  Sc-params should be typed (tutor,lesson,login) so that I can figure out which ones go with an SC by default.  See TODO above.   
+**TODO:  Verify that having no learning companion in a strategy results in a runtime with no LC**
 
-FIX: Want SC params added and activated into a actual SC when it gets built. See TODO above.
+**TODO:  Build the following generic strategies with these properties:**
 
-TODO:  Verify that having no learning companion in a strategy results in a runtime with no LC
+*** External Activities strategy:  Tutoring should include external activities (mini-games).**
+*** Pre/Post strategy:   Login should include pre and post test, Tutoring has AskEmotion**
+*** Meta-cognitive strategy:  Login has pre/post tests, tutoring asks emotions.  LC is a rule-based meta-cognitive**
+*** Collaboration Strategy: Login asks about neighbors.  Tutoring has the Collaboration IS**
 
-TODO:  Build the following generic strategies with these properties:
-
-* External Activities strategy:  Tutoring should include external activities (mini-games).
-* Pre/Post strategy:   Login should include pre and post test, Tutoring has AskEmotion
-* Meta-cognitive strategy:  Login has pre/post tests, tutoring asks emotions.  LC is a rule-based meta-cognitive
-* Collaboration Strategy: Login asks about neighbors.  Tutoring has the Collaboration IS
-
-All of the above will have highlightHintButton, topic Intro, Demo problem, TopicSwitchAsk, StudentName
+**All of the above will have highlightHintButton, topic Intro, Demo problem, TopicSwitchAsk, StudentName**
 
 
 
