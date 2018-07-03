@@ -60,6 +60,10 @@ FIX: Descriptions on IS parameters are missing in many.
 
 FIX: Interventions in tutoring don't say what type they are (attempt or nextProblem).   
 
+FIX:  Sc-params should be typed (tutor,lesson,login) so that I can figure out which ones go with an SC by default.   
+
+FIX Want SC params added and activated into a actual SC when it gets built
+
 
 
 
