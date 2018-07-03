@@ -81,12 +81,12 @@ This also allows defining a minimal generic IS where only the desired active par
 
 **TODO:  Build the following generic strategies with these properties:**
 
-*** External Activities strategy:  Tutoring should include external activities (mini-games).**
-*** Pre/Post strategy:   Login should include pre and post test, Tutoring has AskEmotion**
-*** Meta-cognitive strategy:  Login has pre/post tests, tutoring asks emotions.  LC is a rule-based meta-cognitive**
-*** Collaboration Strategy: Login asks about neighbors.  Tutoring has the Collaboration IS**
+1. External Activities strategy:  Tutoring should include external activities (mini-games).
+1. Pre/Post strategy:   Login should include pre and post test, Tutoring has AskEmotion
+1. Meta-cognitive strategy:  Login has pre/post tests, tutoring asks emotions.  LC is a rule-based meta-cognitive
+1. Collaboration Strategy: Login asks about neighbors.  Tutoring has the Collaboration IS
 
-**All of the above will have highlightHintButton, topic Intro, Demo problem, TopicSwitchAsk, StudentName**
+All of the above will have highlightHintButton, topic Intro, Demo problem, TopicSwitchAsk, StudentName
 
 
 
