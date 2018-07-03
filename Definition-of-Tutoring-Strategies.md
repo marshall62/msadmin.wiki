@@ -1,9 +1,11 @@
+## ER Diagram of tables that implement Tutoring Strategy structure for Mathspring
+
 The tables are showing in the ER diagram below. Open the image in a new tab to view it.  
 
 [[https://github.com/marshall62/msadmin/blob/master/docs/strat2.png]]
 
 
-Here is the conceptual definition of the a Tutoring Strategy:
+## Conceptual definition of the a Tutoring Strategy
 
 Tutor Strategy:  A set of objects that defines a method of interacting with a student across tutoring sessions.  It contains three components called StrategyComponents (SCs).
 Each strategy component controls one of three periods of the mathspring session.  Period 1 is during login when the system asks the user a bunch of questions (e.g. your name, surveys, who is sitting next to you, etc).   There is a **login strategy component** that defines the behavior during this period of time.   Second is a **lesson strategy component** which controls the behavior of the tutor during a _lesson_ .   Currently, a lesson is when the tutor teaches a math topic.   We have other types of lessons that are no longer actively used that used to teach a common-core-state-standard.   So there is only one type of lesson to worry about which involves math topics.   But there are several ways a topic can behave which is why we have a lesson strategy component.  The third type of strategy component is a **tutor strategy component** and this defines the behavior of the tutor when the student is solving problems within a lesson.   So it's a little confusing.   The lesson strategy component controls stuff at the beginning and end of the lesson.   The tutor strategy component controls the way the software tutors within the lesson.   For example, a lesson SC controls whether the topic is introduced and/or if it shows a demonstration problem, and/or if it tells the student the topic is complete (perhaps with scores).   The tutor SC controls what goes on during problem solving such as whether the hint button flashes if the student answers incorrectly and/or it might ask the student what their emotional state is or if they'd like to try a mini-game.
@@ -19,7 +21,7 @@ The idea behind the generic and actual strategies is that we have several generi
 Those are the basics of the objects and how they are generally used.   The MSAdmin tool has a tutoring strategies area that has several possibilities:  manipulating strategies for a teacher/class, using the Django admin forms to manipulate strategy structures (not recommended unless you really understand the gory details of the implementation), and a couple utilities for debugging and deleting.   So most people will spend time in the 
 class/teacher view of strategies where they have TWO main options for adding a strategy to a class: 1. Starting from a generic strategy. 2.  Copying a strategy from another class or teacher.    Both of these operations create an actual strategy in the given class and can be further customized.   If one wishes to add a new generic strategy for others to use, one can click the "make generic" button on an actual strategy and it will copy the structures to a generic form so that others may then use this strategy.   Generally, its good to have a small number of generic strategies because its hard to know what a strategy does by looking at its name (even though there are description fields that should be filled out with text describing the function of a strategy).   
 
-Here is a common use-case:
+## MSAdmin: A common use-case: Add Strategy to a Class from a Generic Strategy
 
 A user logs into MSAdmin and wants to add a new tutoring strategy to their class (user: David Marshall, class: alpha1).   
 
@@ -54,10 +56,8 @@ Activate HighlightHintButton and set the two parameters to on.  weight of 1 is f
 
 The strategy now has all its intervention selectors activated and set up.   The only thing left to do is to set the parameters of the strategy components themselves.   The login strategy component doesn't have any parameters at this time so we only need to worry about the lesson and the tutoring.   
 
-**TODO:  Make sure that SC params are given a type (lesson, tutoring) so that we can automatically copy them into the each actual SC as inactive even if it isn't connected to the generic strategy via an sc-param-map.   If the SC-param is actually part of the generic strategy (connected via sc-param-map) and active, make sure it gets **
-**copied to the actual strategy as active.**
 
-Here's how generic intervention selectors need to be defined:   
+## How generic intervention selectors need to be defined with the admin area within Tutoring Strategies   
 
 1. Create the generic intervention selector object.  
 2. The config for this IS must go on its SCIS map (connection to its SC)
@@ -70,6 +70,14 @@ Here's the behavior when MSAdmin is used to copy a generic strategy's IS into an
 2. IS Parameters are copied from the generic to the actual this way:   First any generic sc_is_params are copied in as actual sc-is-params and the isActive status is taken from the generic sc_is_param.   Then any remaining base-is-params which weren't among the generic sc-is-params are copied to actual sc_is_params and are made inactive.  This allows us to define generic intervention selector and to set up some default parameters that are active while leaving others inactive.   By getting remaining params from base-is-params it allows the definition of the generic IS to evolve over time (perhaps adding new params) and when we edit an older actual IS, the new params will be shown as inactive because they are obtained from the base-params of the generic.   
 
 This also allows defining a minimal generic IS where only the desired active parameters need be added as sc-is-params and all the rest will be presented in the editor as inactive with default values where, even if left inactive, will have some safe default value that allows the intervention selector to correctly run even when a necessary param isn't activated (e.g. if weight isn't activated, it is still necessary for figuring out the priority of the IS,  if inputType isn't activated some default value will be used - similarly for other params that might get accidentally unchecked as active)  
+
+## How generic SCs get defined in the admin area of Tutoring Strategies
+
+SC parameters are similar to IS parameters in that the generic SC can connect to some sc-params (via sc-param-map) and set values and/or isActive=True/False.   When we make an actual SC from a generic, all mapped sc-params are copied in with their isActive status.  Then we the additional generic sc-params of the appropriate type for the SC (either lesson or tutor because there are no login params) are added in as inactive.   
+
+This allows defining generic strategies containing SCs with parameters set up correctly so that someone can copy them to actual strategies
+
+## Remaining Work
 
 **TODO:  Need to verify that all params that are required for the IS to operate do have a default value (it should be gotten from the base_is_param and not just set to some initial value within the Java implementation of the intervention selector)**
 
