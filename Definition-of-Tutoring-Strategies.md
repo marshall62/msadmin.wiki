@@ -10,17 +10,13 @@ Here are the objects and abbreviations:
 | ------------------- |:-----------------------------------:|:------------------------:| ---------------------:|
 |                     | Strategy                            | Strategy                 | strategy              |
 |    SC               | Strategy Component                  | StrategyComponent        | strategy_component    |
-| col 2 is      | centered      |   $12 | gleep |
-| zebra stripes | are neat      |    $1 |        boop |
+| IS | Intervention Selector | InterventionSelector | intervention_selector |
+| SC Param | Strategy Component Parameter | StrategyComponentParam | sc_param |
+| IS Param | Intervention Selector Parameter | InterventionSelectorParam | sc_is_param |
+| Base IS Param | Base Intervention Selector Parameter | ISParamBase | is_param_base |
+| SCISMap | Strategy Component/Intervention Selector Map | SCISMap | sc_is_map |
+| SC Param Map | Strategy Component/Strategy Component Parameter Map | SCParamMap | sc_param_map |
 
-No abbrev. Strategy.  Python: Strategy; Database: strategy
-SC. Strategy Component. Python: StrategyComponent; Database: strategy_component 
-IS: Intervention Selector.  Python:  InterventionSelector;  Database: intervention_selector
-SC Param: Strategy Component Parameter. Python: StrategyComponentParam; Database: sc_param
-IS Param: Intervention Selector Parameter.  Python:  InterventionSelectorParam; Database: sc_is_param
-Base IS Param: Base Intervention Selector Parameter. Python:  ISParamBase; Database: is_param_base
-SCISMap:  Strategy Component/Intervention Selector Map.  Python: SCISMap; Database: sc_is_map
-SC Param Map: Strategy Component/Strategy Component Parameter Map.  Python: SCParamMap; Database: sc_param_map
 
 [[https://github.com/marshall62/msadmin/blob/master/docs/strat2.png]]
 
