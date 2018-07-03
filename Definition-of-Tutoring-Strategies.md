@@ -1,6 +1,19 @@
 ## ER Diagram of tables that implement Tutoring Strategy structure for Mathspring
 
 The tables are showing in the ER diagram below. Open the image in a new tab to view it.  
+In this document abbreviations are used to refer to objects that make up the structure of a tutoring strategy.
+Tables in the database also have different names than the Django/Python objects that represent them in the MSAdmin code [[https://github.com/marshall62/msadmin/blob/master/msadmin/sa2/models.py]]
+
+Here are the objects and abbreviations:
+
+No abbrev. Strategy.  Python: Strategy; Database: strategy
+SC. Strategy Component. Python: StrategyComponent; Database: strategy_component 
+IS: Intervention Selector.  Python:  InterventionSelector;  Database: intervention_selector
+SC Param: Strategy Component Parameter. Python: StrategyComponentParam; Database: sc_param
+IS Param: Intervention Selector Parameter.  Python:  InterventionSelectorParam; Database: sc_is_param
+Base IS Param: Base Intervention Selector Parameter. Python:  ISParamBase; Database: is_param_base
+SCISMap:  Strategy Component/Intervention Selector Map.  Python: SCISMap; Database: sc_is_map
+SC Param Map: Strategy Component/Strategy Component Parameter Map.  Python: SCParamMap; Database: sc_param_map
 
 [[https://github.com/marshall62/msadmin/blob/master/docs/strat2.png]]
 
