@@ -97,6 +97,14 @@ Activate HighlightHintButton and set the two parameters to on.  weight of 1 is f
 
 The strategy now has all its intervention selectors activated and set up.   The only thing left to do is to set the parameters of the strategy components themselves.   The login strategy component doesn't have any parameters at this time so we only need to worry about the lesson and the tutoring.   
 
+## Strategy Caching and its affect on users
+
+Similar to problems and pedagogies which are cached in the Mathspring static memory for efficiency of lookup, strategies behave this way in the production system.   The first time a particular strategy is referenced by a user it is loaded and saved in cache so that other users who rely on this strategy and this user's subsequent requests will all get the strategy from cache.   
+
+In the web.xml is an init param useStrategyCaching  which can be set to false so that no caching happens.  This means that every strategy lookup on every request pulls the definition from the db.  This means that we can alter strategy definitions while users are in the system using strategies and we can see the behavior of the tutor change.  This is great for debugging elements of a strategy while using the system but probably shouldn't be used in the production system as it is slower and is dangerous if someone goes in to mess with strategies while users are in there.
+
+Similar to pedagogies strategies are automatically assigned to each user in a class by making sure that all the strategies used by a class are distributed among the students in the class fairly evenly.   Strategy is assigned to a user on first login.  So if a class uses 3 strategies, roughly a 1/3 of the class gets each one.
+
 
 ## How generic intervention selectors need to be defined with the admin area within Tutoring Strategies   
 
