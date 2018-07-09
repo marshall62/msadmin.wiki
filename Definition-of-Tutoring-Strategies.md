@@ -35,7 +35,32 @@ The lower-level objects in the diagram are intervention selectors, their paramet
 The idea behind the generic and actual strategies is that we have several generic strategies that are commonly used (e.g. a strategy that asks about emotions, a strategy that uses collaboration, a strategy that shows external activities (mini-games), etc) and people who want to use them can just add them to a class and customize them a bit (e.g. set which emotions to ask about and how frequently).   That should serve peoples purposes most of the time.  I kind of fell upon a way for authors to build new strategies.  I built a generic strategy called "generic seed".  This generic strategy has components that include ALL the possible intervention selectors, their parameters, and the strategy-component parameters.   Thus if an author wants to add a new strategy to a class and configure it herself, she can start from the generic seed strategy which will create an actual strategy in her class.  She can then customize it typically by turning on intervention selectors (by default they are all inactive), activating their parameters and changing their values, and modifying values of strategy component parameters (e.g. change the difficultyRate of the lesson component to change how fast the tutor increases problem difficulty within a topic) if necessary 
 
 Those are the basics of the objects and how they are generally used.   The MSAdmin tool has a tutoring strategies area that has several possibilities:  manipulating strategies for a teacher/class, using the Django admin forms to manipulate strategy structures (not recommended unless you really understand the gory details of the implementation), and a couple utilities for debugging and deleting.   So most people will spend time in the 
-class/teacher view of strategies where they have TWO main options for adding a strategy to a class: 1. Starting from a generic strategy. 2.  Copying a strategy from another class or teacher.    Both of these operations create an actual strategy in the given class and can be further customized.   If one wishes to add a new generic strategy for others to use, one can click the "make generic" button on an actual strategy and it will copy the structures to a generic form so that others may then use this strategy.   Generally, its good to have a small number of generic strategies because its hard to know what a strategy does by looking at its name (even though there are description fields that should be filled out with text describing the function of a strategy).   
+class/teacher view of strategies where they have TWO main options for adding a strategy to a class: 1. Starting from a generic strategy. 2.  Copying a strategy from another class or teacher.    Both of these operations create an actual strategy in the given class and can be further customized.   If one wishes to add a new generic strategy for others to use, one can click the "make generic" button on an actual strategy and it will copy the structures to a generic form so that others may then use this strategy.   Generally, its good to have a small number of generic strategies because its hard to know what a strategy does by looking at its name (even though there are description fields that should be filled out with text describing the function of a strategy).  
+
+### Lesson SC Params
+It is best to set these parameters in the lesson so that authors can tell how a lesson will behave.   They will pick up the following defaults if they are not set because the tutor will malfunction if these do not have values.
+
+contentFailureThreshold:  When trying to find an easier/harder problem if it can't find one, this is considered a content failure.  The threshold is how many times this is allowed to happen in a topic before it will switch to a new topic.
+**maxTimeMs.  **
+**minTimeMs**
+**maxProbs**
+**minProbs**
+**desiredMastery: ** 
+
+
+### Tutor SC Params
+ It is best to set the values of these parameters in the MSAdmin so that they can be seen.  Because the tutor will malfunction if they are not properly set, defaults are given to them in the tutor.   They are:
+
+**pedagogicalModelClass**:  Defaults to edu.umass.ckc.wo.tutor.pedModel.BasePedagogicalModel
+**studentModelClass**: Defaults to edu.umass.ckc.wo.tutor.studmod.BaseStudentModel
+**problemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.BaseProblemSelector
+**reviewModeProblemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.ReviewModeProblemSelector
+**challengeModeProblemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.ChallengeModeProblemSelector
+**hintSelectorClass** : Defaults to edu.umass.ckc.wo.tutor.hintSel.PercentageHintSelector
+**difficultyRate** : Defaults to 2 (this is the denominator in a fraction that says how far into a remaining section of the topic to index to get the next problem e.g. 1/2 goes half-way from the current problem to the most difficult problem in the topic, when we want a harder problem or 1/2 from the current problem to the easiest problem when we want something easier)
+
+If the learning companion is not set on the strategy, it will not have a cartoon character that comes up to pester the user.
+
 
 ## MSAdmin: A common use-case: Add Strategy to a Class from a Generic Strategy
 
