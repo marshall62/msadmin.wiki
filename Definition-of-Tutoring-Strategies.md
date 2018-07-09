@@ -41,11 +41,11 @@ class/teacher view of strategies where they have TWO main options for adding a s
 It is best to set these parameters in the lesson so that authors can tell how a lesson will behave.   They will pick up the following defaults if they are not set because the tutor will malfunction if these do not have values.
 
 * **contentFailureThreshold**:  When trying to find an easier/harder problem if it can't find one, this is considered a content failure.  The threshold is how many times this is allowed to happen in a topic before it will switch to a new topic.
-* **maxTimeMs.  ** 15*60*100 = 15 minutes
-* **minTimeMs** 3*60*1000 = 3 minutes
-* **maxProbs** 10
-* **minProbs** 1
-* **desiredMastery** 0.95
+* **maxTimeMs** 15*60*100 = 15 minutes  Will switch topics if this time is exceeded
+* **minTimeMs** 3*60*1000 = 3 minutes   Must stay in topic at least this long
+* **maxProbs** 10    Must switch topics after this many problems shown
+* **minProbs** 1     Must show this many problems
+* **desiredMastery** 0.95   Switch topics once student reaches this mastery level
 
 
 ### Tutor SC Params
