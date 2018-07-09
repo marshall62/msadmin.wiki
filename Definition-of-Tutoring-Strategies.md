@@ -41,23 +41,23 @@ class/teacher view of strategies where they have TWO main options for adding a s
 It is best to set these parameters in the lesson so that authors can tell how a lesson will behave.   They will pick up the following defaults if they are not set because the tutor will malfunction if these do not have values.
 
 contentFailureThreshold:  When trying to find an easier/harder problem if it can't find one, this is considered a content failure.  The threshold is how many times this is allowed to happen in a topic before it will switch to a new topic.
-**maxTimeMs.  **
-**minTimeMs**
-**maxProbs**
-**minProbs**
-**desiredMastery: ** 
+* **maxTimeMs.  **
+* **minTimeMs**
+* **maxProbs**
+* **minProbs**
+* **desiredMastery: ** 
 
 
 ### Tutor SC Params
  It is best to set the values of these parameters in the MSAdmin so that they can be seen.  Because the tutor will malfunction if they are not properly set, defaults are given to them in the tutor.   They are:
 
-**pedagogicalModelClass**:  Defaults to edu.umass.ckc.wo.tutor.pedModel.BasePedagogicalModel
-**studentModelClass**: Defaults to edu.umass.ckc.wo.tutor.studmod.BaseStudentModel
-**problemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.BaseProblemSelector
-**reviewModeProblemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.ReviewModeProblemSelector
-**challengeModeProblemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.ChallengeModeProblemSelector
-**hintSelectorClass** : Defaults to edu.umass.ckc.wo.tutor.hintSel.PercentageHintSelector
-**difficultyRate** : Defaults to 2 (this is the denominator in a fraction that says how far into a remaining section of the topic to index to get the next problem e.g. 1/2 goes half-way from the current problem to the most difficult problem in the topic, when we want a harder problem or 1/2 from the current problem to the easiest problem when we want something easier)
+* **pedagogicalModelClass**:  Defaults to edu.umass.ckc.wo.tutor.pedModel.BasePedagogicalModel
+* **studentModelClass**: Defaults to edu.umass.ckc.wo.tutor.studmod.BaseStudentModel
+* **problemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.BaseProblemSelector
+* **reviewModeProblemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.ReviewModeProblemSelector
+* **challengeModeProblemSelectorClass**: Defaults to edu.umass.ckc.wo.tutor.probSel.ChallengeModeProblemSelector
+* **hintSelectorClass** : Defaults to edu.umass.ckc.wo.tutor.hintSel.PercentageHintSelector
+* **difficultyRate** : Defaults to 2 (this is the denominator in a fraction that says how far into a remaining section of the topic to index to get the next problem e.g. 1/2 goes half-way from the current problem to the most difficult problem in the topic, when we want a harder problem or 1/2 from the current problem to the easiest problem when we want something easier)
 
 If the learning companion is not set on the strategy, it will not have a cartoon character that comes up to pester the user.
 
