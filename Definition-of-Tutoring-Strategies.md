@@ -95,7 +95,24 @@ Currently, there's nothing in the interface to indicate which type of event thes
 We'll set up a common behavior which is to have the system flash the hint button when the user incorrectly attempts twice on a given problem and it will ask about their emotions confidence and excitement.
 Activate HighlightHintButton and set the two parameters to on.  weight of 1 is fine since its the only intervention that runs when the user makes an attempt.  The threshold parameter says how many incorrect attempts must be made before the hint button is flashed.  Set it to 2.  AskEmotionIS is more complicated to set up.  Activate it and look at its parameters.  
 
-The strategy now has all its intervention selectors activated and set up.   The only thing left to do is to set the parameters of the strategy components themselves.   The login strategy component doesn't have any parameters at this time so we only need to worry about the lesson and the tutoring.   
+The strategy now has all its intervention selectors activated and set up.   The only thing left to do is to set the parameters of the strategy components themselves.   The login strategy component doesn't have any parameters at this time so we only need to worry about the lesson and the tutoring.  By default the generic seed strategy doesn't turn on any sc parameters explicitly so the strategy we've built will show them all as being inactive.  However, Mathspring will function even though all the SC params are inactive; it will just use some internal defaults.  But this isn't a good way to define the strategy because you can't see what those defaults are that Mathspring is using.  So it is best to activate the SC parameters of the lesson and tutoring SCs and set the values.  All these parameters have defaults shown when you drill into them in MSAdmin and usually these values can be left alone.  The lesson SC has some parameters you might want to change the value of if you want to control the duration of topic.  The tutor SC has some parameters for controlling the difficulty rate and reuse of problems that have been shown/solved.
+
+Once these are set you have almost completed the configuration of your strategy.  Now the best thing to do is to give it a good name, description, and set its learning companion.  Click the pencil icon next to the strategy name and you can change the name to something that describes what your strategy does.  You should put in a description that says how this strategy behaves and finally, if desired, give the strategy a learning companion (by default the strategy will not use one).   You are now done.
+
+Notice at the bottom of this page there is a "Make strategy global" button.  If you click this, it will make a copy of this strategy that is global (generic) so that it becomes available to all authors in all classes.  Use this wisely.  It is not good to have a LOT of generic strategies because it gets difficult to look at their names and figure out what they do.  Only create global/generic strategies when you know its something that is pretty different from other global strategies and when you know you want to use it in a lot of situations.
+
+## Operations on Generic Strategies
+
+A very rudimentary editor exists that allows deletion of generic strategies.  One can also change their names, descriptions, and learning companion which is a good thing to do if the generic strategy was created from an actual strategy.
+
+Use Tutoring Strategies | Generic Strategies to get to this editor
+
+If you need to do deeper editing of a generic strategies structure, use Tutoring Strategies | Admin for Generic Strategies.   This is the Django built-in table administrator which is good for editing things.  Just make sure you are working on the correct tables and rows.  Only a developer should be using these forms.
+
+## Getting a strategy from another teacher or class
+
+This is a fairly common operation where you want to use an actual strategy that exists in some other class.
+Here, you just need to select the teacher, class, and strategy that you want to use and it will make a copy of it into your class.   You can then configure it further.
 
 ## Strategy Caching and its affect on users
 
