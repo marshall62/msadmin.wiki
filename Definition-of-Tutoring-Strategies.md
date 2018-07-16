@@ -145,6 +145,10 @@ This allows defining generic strategies containing SCs with parameters set up co
 
 ## Remaining Work
 
+**TODO: LC does not get copied from actual to generic when building generic.
+
+**TODO: In dialog for generic strategy, no LCs are in the select pulldown
+
 **TODO:  Need to verify that all params that are required for the IS to operate do have a default value (it should be gotten from the base_is_param and not just set to some initial value within the Java implementation of the intervention selector)**
 
 **TODO: Descriptions on IS parameters are missing in many.**
