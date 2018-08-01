@@ -9,10 +9,11 @@ Or if you have access to rose, you can grab it from there and make the necessary
 The file is in /mnt/net/django/msadmin/msadminsite/settings.py and has values appropriate for that machine.  Be careful not to mess it up.   It is configured to create error logs and to send emails to admins if errors happen.
 
 To deploy and build a new release on rose:
-cd /mnt/net/django/msadmin
-sudo git pull
-sudo ./deploy.sh    (this will copy static files like javascript into place within apache)
-sudo /etc/init.d/httpd restart   (restarting apache will pickup the new sources you pulled into this location)
+
+> cd /mnt/net/django/msadmin
+> sudo git pull
+> sudo ./deploy.sh    (this will copy static files like javascript into place within apache)
+> sudo /etc/init.d/httpd restart   (restarting apache will pickup the new sources you pulled into this location)
 
 Apache uses modwsgi to run django and is configured in the /etc/httpd/conf.d/wsgi.conf to point at the virtualenv that contains the necessary stuff for running the msadmin application.
 
